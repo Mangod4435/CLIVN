@@ -1,5 +1,5 @@
 mod dialog;
 
 fn main() {
-	dialog::type_text("test");
+	dialog::type_text("Greetings! \\%100\\newbie.");
 }

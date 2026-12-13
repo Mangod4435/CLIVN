@@ -2,13 +2,16 @@ use std::io::Write;
 use std::thread::sleep;
 use std::time::Duration;
 
+fn parse(text: &str) -> Vec<&str> {
+	text.split("\\").collect()
+}
+
 pub fn type_text(text: &str) {
+	#[allow(unused)]
+	let text_slcd = parse(text);
 	print!(" * ");
 	flush();
-	for curr_ch in text.chars() {
-		print!("{curr_ch}");
-		flush();
-		sleep(Duration::from_millis(100));
+	for _i in 0..text_slcd.len() {
 	}
 	println!("")
 }
