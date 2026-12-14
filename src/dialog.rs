@@ -11,7 +11,18 @@ pub fn type_text(text: &str) {
 	let text_slcd = parse(text);
 	print!(" * ");
 	flush();
-	for _i in 0..text_slcd.len() {
+	for i in text_slcd {
+		if let Some(delay) = i.strip_prefix('%') {
+			if let Ok(delay) = delay.parse::<u64>() {
+				sleep(Duration::from_millis(delay));
+				continue;
+			}
+		}
+		for curr_ch in i.chars() {
+			print!("{curr_ch}");
+			std::io::stdout().flush().expect("failed to flush stdout");
+			sleep(Duration::from_millis(100));
+		}
 	}
 	println!("")
 }
