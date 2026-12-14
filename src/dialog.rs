@@ -2,6 +2,8 @@ use std::io::Write;
 use std::thread::sleep;
 use std::time::Duration;
 
+const DEFAULT_DELAY: u16 = 50;
+
 fn parse(text: &str) -> Vec<&str> {
 	text.split("\\").collect()
 }
@@ -20,19 +22,18 @@ pub fn type_text(text: &str) {
 		}
 		for curr_ch in i.chars() {
 			print!("{curr_ch}");
-			std::io::stdout().flush().expect("failed to flush stdout");
-			sleep(Duration::from_millis(100));
+			flush();
+			sleep(Duration::from_millis(DEFAULT_DELAY.into()));
 		}
 	}
-	println!("")
 }
 
 #[allow(unused)]
 pub fn type_text_with_no_aste(text: &str) {
 	for curr_ch in text.chars() {
 		print!("{curr_ch}");
-		std::io::stdout().flush().expect("failed to flush stdout");
-		sleep(Duration::from_millis(100));
+		flush();
+		sleep(Duration::from_millis(DEFAULT_DELAY.into()));
 	}
 	println!("")
 }
