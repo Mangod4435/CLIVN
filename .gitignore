@@ -1,6 +1,9 @@
 /target
 .vscode
 .DS_Store
+
+# syncthing stuff
 .stfolder
 .stignore
+*sync-conflict*
 
