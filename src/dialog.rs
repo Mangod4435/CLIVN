@@ -22,6 +22,7 @@ pub fn type_text(text: &str) {
 			sleep(Duration::from_millis(DEFAULT_DELAY.into()));
 		}
 	}
+	println!("")
 }
 
 #[allow(unused)]
