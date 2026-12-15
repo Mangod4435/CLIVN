@@ -4,13 +4,9 @@ use std::time::Duration;
 
 const DEFAULT_DELAY: u16 = 50;
 
-fn parse(text: &str) -> Vec<&str> {
-	text.split("\\").collect()
-}
-
 pub fn type_text(text: &str) {
 	#[allow(unused)]
-	let text_slcd = parse(text);
+	let text_slcd: Vec<&str> = text.split("\\").collect();
 	print!(" * ");
 	flush();
 	for i in text_slcd {
