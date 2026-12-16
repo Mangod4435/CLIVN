@@ -26,11 +26,21 @@ pub fn type_text(text: &str) {
 }
 
 #[allow(unused)]
-pub fn type_text_with_no_aste(text: &str) {
-	for curr_ch in text.chars() {
-		print!("{curr_ch}");
-		flush();
-		sleep(Duration::from_millis(DEFAULT_DELAY.into()));
+pub fn type_text_with_no_aste(text: &str, slp_bfr_aste: u64) {
+	let text_slcd: Vec<&str> = text.split("\\").collect();
+	sleep(Duration::from_millis(slp_bfr_aste));
+	for i in text_slcd {
+		if let Some(delay) = i.strip_prefix('%') {
+			if let Ok(delay) = delay.parse::<u64>() {
+				sleep(Duration::from_millis(delay));
+				continue;
+			}
+		}
+		for curr_ch in i.chars() {
+			print!("{curr_ch}");
+			flush();
+			sleep(Duration::from_millis(DEFAULT_DELAY.into()));
+		}
 	}
 	println!("")
 }
