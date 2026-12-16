@@ -4,9 +4,9 @@ use std::time::Duration;
 
 const DEFAULT_DELAY: u16 = 50;
 
-pub fn type_text(text: &str) {
-	#[allow(unused)]
+pub fn type_text(text: &str, slp_bfr_aste: u64) {
 	let text_slcd: Vec<&str> = text.split("\\").collect();
+	sleep(Duration::from_millis(slp_bfr_aste));
 	print!(" * ");
 	flush();
 	for i in text_slcd {
