@@ -21,47 +21,51 @@ impl Character {
 	}
 }
 
-pub fn type_text(text: &str, slp_bfr_aste: u64) {
-	let text_slcd: Vec<&str> = text.split("\\").collect();
-	sleep(Duration::from_millis(slp_bfr_aste));
-	print!(" * ");
-	flush();
-	for i in text_slcd {
-		if let Some(delay) = i.strip_prefix('%') {
-			if let Ok(delay) = delay.parse::<u64>() {
-				sleep(Duration::from_millis(delay));
-				continue;
+pub struct Dialog {}
+
+impl Dialog {
+	pub fn type_text(text: &str, slp_bfr_aste: u64) {
+		let text_slcd: Vec<&str> = text.split("\\").collect();
+		sleep(Duration::from_millis(slp_bfr_aste));
+		print!(" * ");
+		Self::flush();
+		for i in text_slcd {
+			if let Some(delay) = i.strip_prefix('%') {
+				if let Ok(delay) = delay.parse::<u64>() {
+					sleep(Duration::from_millis(delay));
+					continue;
+				}
+			}
+			for curr_ch in i.chars() {
+				print!("{curr_ch}");
+				Self::flush();
+				sleep(Duration::from_millis(DEFAULT_DELAY.into()));
 			}
 		}
-		for curr_ch in i.chars() {
-			print!("{curr_ch}");
-			flush();
-			sleep(Duration::from_millis(DEFAULT_DELAY.into()));
-		}
+		println!("")
 	}
-	println!("")
-}
 
-#[allow(unused)]
-pub fn type_text_with_no_aste(text: &str, slp_bfr_aste: u64) {
-	let text_slcd: Vec<&str> = text.split("\\").collect();
-	sleep(Duration::from_millis(slp_bfr_aste));
-	for i in text_slcd {
-		if let Some(delay) = i.strip_prefix('%') {
-			if let Ok(delay) = delay.parse::<u64>() {
-				sleep(Duration::from_millis(delay));
-				continue;
+	#[allow(unused)]
+	pub fn type_text_with_no_aste(text: &str, slp_bfr_aste: u64) {
+		let text_slcd: Vec<&str> = text.split("\\").collect();
+		sleep(Duration::from_millis(slp_bfr_aste));
+		for i in text_slcd {
+			if let Some(delay) = i.strip_prefix('%') {
+				if let Ok(delay) = delay.parse::<u64>() {
+					sleep(Duration::from_millis(delay));
+					continue;
+				}
+			}
+			for curr_ch in i.chars() {
+				print!("{curr_ch}");
+				Self::flush();
+				sleep(Duration::from_millis(DEFAULT_DELAY.into()));
 			}
 		}
-		for curr_ch in i.chars() {
-			print!("{curr_ch}");
-			flush();
-			sleep(Duration::from_millis(DEFAULT_DELAY.into()));
-		}
+		println!("")
 	}
-	println!("")
-}
 
-fn flush() {
-	std::io::stdout().flush().expect("falied to flush stdout");
+	fn flush() {
+		std::io::stdout().flush().expect("falied to flush stdout");
+	}
 }
