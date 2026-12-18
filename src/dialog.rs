@@ -1,6 +1,8 @@
 use std::io::Write;
 use std::thread::sleep;
 use std::time::Duration;
+use crossterm::cursor::MoveTo;
+use crossterm::execute;
 
 const DEFAULT_DELAY: u16 = 50;
 
@@ -21,14 +23,25 @@ impl Character {
 	}
 }
 
-pub struct Dialog {}
+pub struct Dialog {
+	pub(crate) curr_order: u16,
+}
 
 impl Dialog {
-	pub fn type_text(text: &str, slp_bfr_aste: u64) {
+	pub fn type_text(&mut self, text: &str, slp_bfr_aste: u64, chara: Character) {
+		let mut out = std::io::stdout();
+		let chara_tx = chara.as_str();
 		let text_slcd: Vec<&str> = text.split("\\").collect();
+
+		let _ = execute!(out, MoveTo(0, self.curr_order));
 		sleep(Duration::from_millis(slp_bfr_aste));
-		print!(" * ");
+		if chara_tx.is_empty() {
+			print!(" * ");
+		} else {
+			print!("{chara_tx} * ");
+		}
 		Self::flush();
+
 		for i in text_slcd {
 			if let Some(delay) = i.strip_prefix('%') {
 				if let Ok(delay) = delay.parse::<u64>() {
@@ -42,7 +55,8 @@ impl Dialog {
 				sleep(Duration::from_millis(DEFAULT_DELAY.into()));
 			}
 		}
-		println!("")
+		println!("");
+		self.curr_order += 1;
 	}
 
 	#[allow(unused)]
