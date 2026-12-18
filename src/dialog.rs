@@ -4,18 +4,19 @@ use std::time::Duration;
 
 const DEFAULT_DELAY: u16 = 50;
 
-#[allow(unused)]
+#[derive(Clone, Copy)]
 pub enum Character {
-	John(),
-	James(),
+	John,
+	James,
+	Narrator,
 }
 
 impl Character {
-	#[allow(unused)]
 	fn as_str(&self) -> &'static str {
 		match self {
-			Character::John() => "John",
-			Character::James() => "James",
+			Character::John => "John",
+			Character::James => "James",
+			Character::Narrator => "",
 		}
 	}
 }
