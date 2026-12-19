@@ -30,13 +30,12 @@ pub struct Dialog {
 }
 
 impl Dialog {
-	pub fn type_text(&mut self, text: &str, slp_bfr_aste: u64, chara: Character) {
+	pub fn type_text(&mut self, text: &str, chara: Character) {
 		let mut out = std::io::stdout();
 		let chara_tx = chara.as_str();
 		let text_slcd: Vec<&str> = text.split("\\").collect();
 
 		let _ = execute!(out, MoveTo(0, self.curr_order));
-		sleep(Duration::from_millis(slp_bfr_aste));
 		if chara_tx.is_empty() {
 			print!(" * ");
 		} else {
