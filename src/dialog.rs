@@ -59,6 +59,8 @@ impl Dialog {
 		}
 		println!("");
 		self.curr_order += 1;
+		let _ = execute!(out, MoveTo(0, self.curr_order));
+		let _ = Self::wait_til_con();
 	}
 
 	#[allow(unused)]
