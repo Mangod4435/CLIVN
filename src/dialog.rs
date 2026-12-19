@@ -1,8 +1,10 @@
-use std::io::Write;
+use std::io::{ self, Write };
 use std::thread::sleep;
 use std::time::Duration;
-use crossterm::cursor::MoveTo;
+use crossterm::cursor::{ MoveTo };
+use crossterm::event::{ self, Event, KeyCode, KeyEventKind };
 use crossterm::execute;
+use crossterm::terminal::{ disable_raw_mode, enable_raw_mode };
 
 const DEFAULT_DELAY: u16 = 50;
 
@@ -77,6 +79,29 @@ impl Dialog {
 			}
 		}
 		println!("")
+	}
+
+	#[allow(unused)]
+	fn wait_til_con() -> io::Result<()> {
+		enable_raw_mode()?;
+
+		let result: io::Result<()> = loop {
+			match event::read()? {
+				Event::Key(key) if key.kind == KeyEventKind::Press => {
+					if
+						matches!(key.code, KeyCode::Enter) ||
+						matches!(key.code, KeyCode::Char('z' | 'Z'))
+					{
+						break Ok(());
+					}
+				}
+				_ => {}
+			}
+		};
+
+		let restore_result = disable_raw_mode();
+		result?;
+		restore_result
 	}
 
 	fn flush() {
