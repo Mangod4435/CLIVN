@@ -7,9 +7,7 @@ use crossterm::{
 };
 use std::io::{ Write, stdout };
 
-const john: dialog::Character = dialog::Character::John;
-const james: dialog::Character = dialog::Character::James;
-const narrator: dialog::Character = dialog::Character::Narrator;
+const TEXT: &str = include_str!("../assets/dialog.txt");
 
 fn main() -> std::io::Result<()> {
 	let mut dialog = dialog::Dialog { curr_order: 0 };
@@ -17,20 +15,7 @@ fn main() -> std::io::Result<()> {
 
 	execute!(out, EnterAlternateScreen, Clear(ClearType::All), MoveTo(0, 0))?;
 
-	dialog.type_text("Hey,\\%100\\ wake up!", john);
-	dialog.type_text("Oh see, they didn't wake...\\%100\\ up", james);
-	dialog.type_text("...", narrator);
-	dialog.type_text("You opened your eyes slowly", narrator);
-	dialog.type_text("You look at both John and James", narrator);
-	dialog.type_text("Oh hi there!", james);
-	dialog.type_text(
-		"We found you out of concious at the edge of this world while we in an adventure",
-		john
-	);
-	dialog.type_text(
-		"So we brought you here in our town, \\%500\\ it's kinda small and broke...",
-		james
-	);
+	dialog.from_main_dialog();
 
 	out.flush()?;
 	let _ = execute!(out, LeaveAlternateScreen);

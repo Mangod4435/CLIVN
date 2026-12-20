@@ -6,6 +6,8 @@ use crossterm::event::{ self, Event, KeyCode, KeyEventKind };
 use crossterm::execute;
 use crossterm::terminal::{ disable_raw_mode, enable_raw_mode };
 
+use crate::TEXT;
+
 const DEFAULT_DELAY: u16 = 50;
 
 #[derive(Clone, Copy)]
@@ -30,6 +32,31 @@ pub struct Dialog {
 }
 
 impl Dialog {
+	#[allow(unused)]
+	pub fn from_main_dialog(&mut self) {
+		let text: String = TEXT.replace(['\n', '\r'], "");
+		let text: Vec<&str> = text.split("\\\\").collect();
+		let mut chara: Character = Character::Narrator;
+		for i in text {
+			if i.starts_with(":") {
+				let i_s = &i[1..];
+				match i_s {
+					"john" => {
+						chara = Character::John;
+					}
+					"james" => {
+						chara = Character::James;
+					}
+					"narrator" => {
+						chara = Character::Narrator;
+					}
+					_ => {}
+				}
+			} else {
+				Self::type_text(self, i, chara);
+			}
+		}
+	}
 	pub fn type_text(&mut self, text: &str, chara: Character) {
 		let mut out = std::io::stdout();
 		let chara_tx = chara.as_str();
