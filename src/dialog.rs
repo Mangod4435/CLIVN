@@ -1,4 +1,4 @@
-use std::{ io::{ self, Write }, thread::sleep, time::Duration };
+use std::{ io::{ self, Write }, time::{ Duration, Instant } };
 use crossterm::{
 	cursor::{ MoveTo },
 	event::{ self, Event, KeyCode, KeyEventKind },
@@ -33,7 +33,9 @@ pub struct Dialog {
 
 impl Dialog {
 	pub fn from_main_dialog(&mut self) -> io::Result<()> {
-		let text: String = TEXT.replace(['\n', '\r'], "");
+		enable_raw_mode()?;
+		// Turn literal "\x1b" in dialog.txt into real ESC bytes for ANSI styling
+		let text: String = TEXT.replace(['\n', '\r'], "").replace("\\x1b", "\x1b");
 		let text: Vec<&str> = text.split("\\\\").collect();
 		let mut chara: Character = Character::Narrator;
 		for i in text {
@@ -55,6 +57,7 @@ impl Dialog {
 				Self::type_text(self, i, chara)?;
 			}
 		}
+		disable_raw_mode()?;
 		Ok(())
 	}
 
@@ -71,17 +74,38 @@ impl Dialog {
 		}
 		out.flush()?;
 
-		for i in text_slcd {
+		'text: for (seg_index, i) in text_slcd.iter().enumerate() {
 			if let Some(delay) = i.strip_prefix('%') {
 				if let Ok(delay) = delay.parse::<u64>() {
-					sleep(Duration::from_millis(delay));
+					if Self::wait_or_skip(Duration::from_millis(delay))? {
+						Self::print_remaining(&text_slcd[seg_index + 1..], &mut out)?;
+						break 'text;
+					}
 					continue;
 				}
 			}
-			for curr_ch in i.chars() {
+			let chars: Vec<char> = i.chars().collect();
+			let mut in_escape = false;
+			for (idx, curr_ch) in chars.iter().enumerate() {
 				print!("{curr_ch}");
 				out.flush()?;
-				sleep(Duration::from_millis(DEFAULT_DELAY.into()));
+				// Print ANSI escape sequences instantly, no typing delay
+				if *curr_ch == '\x1b' {
+					in_escape = true;
+					continue;
+				}
+				if in_escape {
+					if curr_ch.is_ascii_alphabetic() {
+						in_escape = false;
+					}
+					continue;
+				}
+				if Self::wait_or_skip(Duration::from_millis(DEFAULT_DELAY.into()))? {
+					let rest: String = chars[idx + 1..].iter().collect();
+					print!("{rest}");
+					Self::print_remaining(&text_slcd[seg_index + 1..], &mut out)?;
+					break 'text;
+				}
 			}
 		}
 		println!("");
@@ -91,10 +115,42 @@ impl Dialog {
 		Ok(())
 	}
 
-	fn wait_til_con() -> io::Result<()> {
-		enable_raw_mode()?;
+	/// Waits for `dur`, returning `true` early if the player presses Enter/Z.
+	fn wait_or_skip(dur: Duration) -> io::Result<bool> {
+		let start = Instant::now();
+		loop {
+			let Some(left) = dur.checked_sub(start.elapsed()) else {
+				return Ok(false);
+			};
+			if event::poll(left)? {
+				match event::read()? {
+					Event::Key(key)
+						if key.kind == KeyEventKind::Press &&
+							matches!(key.code, KeyCode::Enter | KeyCode::Char('z' | 'Z')) =>
+					{
+						return Ok(true);
+					}
+					_ => {}
+				}
+			}
+		}
+	}
 
-		let result: io::Result<()> = loop {
+	/// Prints all remaining segments of a line instantly, skipping pause markers.
+	fn print_remaining(segments: &[&str], out: &mut io::Stdout) -> io::Result<()> {
+		for seg in segments {
+			if let Some(delay) = seg.strip_prefix('%') {
+				if delay.parse::<u64>().is_ok() {
+					continue;
+				}
+			}
+			print!("{seg}");
+		}
+		out.flush()
+	}
+
+	fn wait_til_con() -> io::Result<()> {
+		loop {
 			match event::read()? {
 				Event::Key(key) if key.kind == KeyEventKind::Press => {
 					if
@@ -106,10 +162,6 @@ impl Dialog {
 				}
 				_ => {}
 			}
-		};
-
-		let restore_result = disable_raw_mode();
-		result?;
-		restore_result
+		}
 	}
 }
