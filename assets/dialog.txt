@@ -22,3 +22,7 @@ I haven't introduce myself yet, have I?\\
 My name is Marloh\\
 You introduced yourself\\
 :james\\Nice name!\\
+:john\\Kay let's go to the \x1b[3mnew citizen ceremony\x1b[23m!\\
+Where you can choose what job you want to be!\\
+:narrator\\I knew it! As I guess!\\
+I'm in \x1b[3m"In This Town"\x1b[23m plot!
