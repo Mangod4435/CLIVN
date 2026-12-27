@@ -1,28 +1,28 @@
 :john\\Hey,\%100\ wake up!\\
-:james\\Oh see,\%100\ they didn't wake...\%100\ up.\\
+:james\\Oh, see,\%100\ they didn't wake...\%100\ up.\\
 :narrator\\...\\
 You opened your eyes slowly\\
 You look at both John and James\\
 :james\\Oh hi there!\\
-:john\\We found you out of conciousat the edge of this world while we in an adventure\\
-:james\\So we brought you here in our town, \%500\it's kinda small and broke...\\
-:john\\If you have question about something, \%100\come and ask us!\\
-:narrator\\one day later...\\
-:james\\Wake up,\%50\ bro\\We have works to do!\\
-:narrator\\You followed james to the statue in the center of the town\\
-:james\\This is the statue of our king,\%100\ it decide your elemental power.\\
-:narrator\\This shit must have been somthing like "In this town..." stories.\\
+:john\\We found you passed out at the edge of this world while we were on an adventure!\\
+:james\\So we brought you here to our town, \%500\it's kinda small and broken...\\
+:john\\If you have questions about something, \%100\come and ask us!\\
+:narrator\\One day later...\\
+:james\\Wake up,\%50\ bro\\We have work to do!\\
+:narrator\\You followed James to the statue in the center of the town\\
+:james\\This is the statue of our king,\%100\ it decides your elemental power.\\
+:narrator\\This shit must have been something like "In this town..." stories.\\
 I think I'll get the lowest rank possible and have some power awakening.\\
-this is what you think\\
-:john\\Sup, James, how they doin?\\
-:james\\They've been doin great!
+This is what you think\\
+:john\\Sup, James, how they doin'?\\
+:james\\They've been doin' great!
 \\This is their first day down here.\\
 :narrator\\Hi!\\
-I haven't introduce myself yet, have I?\\
+I haven't introduced myself yet, have I?\\
 My name is Marloh\\
 You introduced yourself\\
 :james\\Nice name!\\
-:john\\Kay let's go to the \x1b[3mnew citizen ceremony\x1b[23m!\\
+:john\\Kay, let's go to the \x1b[3mnew citizen ceremony\x1b[23m!\\
 Where you can choose what job you want to be!\\
-:narrator\\I knew it! As I guess!\\
-I'm in \x1b[3m"In This Town"\x1b[23m plot!
+:narrator\\I knew it! Just as I guessed!\\
+I'm in an \x1b[3m"In This Town"\x1b[23m plot!
