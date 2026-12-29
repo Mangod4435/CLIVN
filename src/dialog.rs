@@ -124,10 +124,10 @@ impl Dialog {
 			};
 			if event::poll(left)? {
 				match event::read()? {
-					Event::Key(key)
-						if key.kind == KeyEventKind::Press &&
-							matches!(key.code, KeyCode::Enter | KeyCode::Char('z' | 'Z')) =>
-					{
+					Event::Key(key) if
+						key.kind == KeyEventKind::Press &&
+						matches!(key.code, KeyCode::Enter | KeyCode::Char('z' | 'Z'))
+					=> {
 						return Ok(true);
 					}
 					_ => {}
