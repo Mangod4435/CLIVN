@@ -26,3 +26,4 @@ You introduced yourself\\
 Where you can choose what job you want to be!\\
 :narrator\\I knew it! Just as I guessed!\\
 I'm in an \x1b[3m"In This Town"\x1b[23m plot!
+\\^1\\
