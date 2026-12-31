@@ -162,7 +162,11 @@ impl Dialog {
 		let (cols, rows) = size().unwrap_or((80, 24));
 
 		let pairs = Self::chapter_lines(chapter);
-		let banner_w = pairs.iter().map(|[b, _]| b.len()).max().unwrap_or(0) as u16;
+		let banner_w = pairs
+			.iter()
+			.map(|[b, _]| b.len())
+			.max()
+			.unwrap_or(0) as u16;
 		let digit_w = pairs
 			.iter()
 			.map(|[_, d]| d.len())
@@ -176,7 +180,7 @@ impl Dialog {
 
 		execute!(out, Clear(ClearType::All))?;
 		for (i, [banner, digit]) in pairs.iter().enumerate() {
-			let y = y0 + i as u16;
+			let y = y0 + (i as u16);
 			execute!(out, MoveTo(x, y))?;
 			write!(out, "{}", banner)?;
 			if !digit.is_empty() {
