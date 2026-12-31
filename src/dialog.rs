@@ -6,7 +6,7 @@ use crossterm::{
 	terminal::{ Clear, ClearType, disable_raw_mode, enable_raw_mode, size },
 };
 
-use crate::TEXT;
+use crate::{ TEXT };
 const DEFAULT_DELAY: u16 = 50;
 
 const CHAPS: &str =
@@ -103,6 +103,7 @@ pub enum Character {
 	John,
 	James,
 	Narrator,
+	Priest,
 }
 
 impl Character {
@@ -110,7 +111,8 @@ impl Character {
 		match self {
 			Character::John => "John",
 			Character::James => "James",
-			Character::Narrator => "",
+			Character::Priest => "priest",
+			_ => "",
 		}
 	}
 }
@@ -139,6 +141,9 @@ impl Dialog {
 					}
 					"narrator" => {
 						chara = Character::Narrator;
+					}
+					"priest" => {
+						chara = Character::Priest;
 					}
 					_ => {}
 				}
