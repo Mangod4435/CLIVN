@@ -1,5 +1,5 @@
-:john\\Hey,\%100\ wake up!\\
-:james\\Oh, see,\%100\ they didn't wake...\%100\ up.\\
+:john\\Hey, \%100\wake up!\\
+:james\\Oh, see, \%100\they didn't wake... \%100\up.\\
 :narrator\\...\\
 You opened your eyes slowly\\
 You look at both John and James\\
@@ -8,9 +8,9 @@ You look at both John and James\\
 :james\\So we brought you here to our town, \%500\it's kinda small and broken...\\
 :john\\If you have questions about something, \%100\come and ask us!\\
 :narrator\\One day later...\\
-:james\\Wake up,\%50\ bro\\We have work to do!\\
+:james\\Wake up, \%50\bro\\We have work to do!\\
 :narrator\\You followed James to the statue in the center of the town\\
-:james\\This is the statue of our king,\%100\ it decides your elemental power.\\
+:james\\This is the statue of our king, \%100\it decides your elemental power.\\
 :narrator\\This shit must have been something like "In this town..." stories.\\
 I think I'll get the lowest rank possible and have some power awakening.\\
 This is what you think\\
