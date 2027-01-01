@@ -23,7 +23,16 @@ My name is Marloh\\
 You introduced yourself\\
 :james\\Nice name!\\
 :john\\Kay, let's go to the \x1b[3mnew citizen ceremony\x1b[23m!\\
-Where you can choose what job you want to be!\\
+Where you can choose what race you'll be!\\
 :narrator\\I knew it! Just as I guessed!\\
 I'm in an \x1b[3m"In This Town"\x1b[23m plot!
 \\^1\\
+:priest\\Come here, \%50\my child, \%50\and stand in front altar\\
+May the god choose your race\\
+:narrator\\(Then the whole square laugh)\\
+(You got \%100\rank F Human)\\
+("I knew it! \%50\As the plot!")\\
+:john\\It's okay my friend, you didn't just become the badass monster.\\
+You is still you!\\
+:narrator\\...\\
+...\\
